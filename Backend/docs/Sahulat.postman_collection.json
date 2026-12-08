@@ -1,0 +1,277 @@
+{
+  "info": {
+    "name": "Sahulat Platform API",
+    "description": "Complete Postman collection for Sahulat Platform backend (Auth, Services, Providers, Bookings, Wallet/Payments, Notifications, Admin).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "providerToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "serviceId", "value": "" },
+    { "key": "providerId", "value": "" },
+    { "key": "bookingId", "value": "" },
+    { "key": "referenceCode", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Health & Public",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+        },
+        {
+          "name": "Submit Contact Inquiry",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Saad Ahmed\",\n  \"email\": \"saad@example.pk\",\n  \"city\": \"Lahore\",\n  \"topic\": \"Booking Support\",\n  \"message\": \"Need assistance updating my booking slot.\"\n}"
+            },
+            "url": "{{baseUrl}}/contact"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Auth & Users",
+      "item": [
+        {
+          "name": "Register Customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Usman Tariq\",\n  \"email\": \"usman@example.pk\",\n  \"phone\": \"0300-1234567\",\n  \"password\": \"Password123\",\n  \"role\": \"customer\",\n  \"city\": \"Lahore\",\n  \"area\": \"DHA Phase 5\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Register Provider",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Kashif Electrician\",\n  \"email\": \"kashif@example.pk\",\n  \"phone\": \"0321-7654321\",\n  \"password\": \"Password123\",\n  \"role\": \"provider\",\n  \"city\": \"Lahore\",\n  \"area\": \"Gulberg III\",\n  \"primaryCategory\": \"Electrical\",\n  \"experienceYears\": 5,\n  \"cnic\": \"35202-1234567-1\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"ayesha.siddiqui@sahulat.demo\",\n  \"password\": \"Sahulat@2026\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"city\": \"Lahore\",\n  \"area\": \"DHA Phase 6\"\n}"
+            },
+            "url": "{{baseUrl}}/users/profile"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Services & Providers",
+      "item": [
+        {
+          "name": "List Categories",
+          "request": { "method": "GET", "url": "{{baseUrl}}/services/categories" }
+        },
+        {
+          "name": "List Services",
+          "request": { "method": "GET", "url": "{{baseUrl}}/services?city=Lahore&page=1&limit=10" }
+        },
+        {
+          "name": "List Providers",
+          "request": { "method": "GET", "url": "{{baseUrl}}/providers?verifiedOnly=true&page=1&limit=10" }
+        },
+        {
+          "name": "Provider My Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{providerToken}}" }],
+            "url": "{{baseUrl}}/providers/me"
+          }
+        },
+        {
+          "name": "Provider My Earnings",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{providerToken}}" }],
+            "url": "{{baseUrl}}/providers/me/earnings"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Bookings & Reviews",
+      "item": [
+        {
+          "name": "Create Booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serviceId\": \"{{serviceId}}\",\n  \"providerId\": \"{{providerId}}\",\n  \"scheduledDate\": \"2026-12-14\",\n  \"timeSlot\": \"09:00 AM - 10:30 AM\",\n  \"city\": \"Lahore\",\n  \"area\": \"DHA Phase 5\",\n  \"addressLine\": \"House 42-B, Street 9\",\n  \"paymentMethod\": \"wallet\"\n}"
+            },
+            "url": "{{baseUrl}}/bookings"
+          }
+        },
+        {
+          "name": "My Bookings (Customer)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/bookings/me"
+          }
+        },
+        {
+          "name": "Provider Bookings",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{providerToken}}" }],
+            "url": "{{baseUrl}}/bookings/provider"
+          }
+        },
+        {
+          "name": "Track Booking (Public)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/bookings/track/{{referenceCode}}" }
+        },
+        {
+          "name": "Update Booking Status (Provider)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{providerToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"Accepted\",\n  \"note\": \"Arriving on time\"\n}" },
+            "url": "{{baseUrl}}/bookings/{{bookingId}}/status"
+          }
+        },
+        {
+          "name": "Cancel Booking (Customer)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"reason\": \"Schedule changed\"\n}" },
+            "url": "{{baseUrl}}/bookings/{{bookingId}}/cancel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Wallet & Payments",
+      "item": [
+        {
+          "name": "Get Wallet Summary",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/wallet"
+          }
+        },
+        {
+          "name": "Top Up Wallet",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "shl_topup_demo_001" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"amount\": 5000,\n  \"channel\": \"JazzCash\"\n}" },
+            "url": "{{baseUrl}}/wallet/topup"
+          }
+        },
+        {
+          "name": "Pay Booking With Wallet",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "shl_pay_demo_001" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"bookingId\": \"{{bookingId}}\",\n  \"amount\": 2940\n}" },
+            "url": "{{baseUrl}}/payments/wallet-pay"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Notifications & Admin",
+      "item": [
+        {
+          "name": "Get Notifications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/notifications"
+          }
+        },
+        {
+          "name": "Admin Overview",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/overview"
+          }
+        },
+        {
+          "name": "Admin Verification Queue",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/verifications"
+          }
+        }
+      ]
+    }
+  ]
+}
